@@ -10,33 +10,36 @@ projet-web3/
 └── backend/      # Firebase Functions (API + IA)
 ```
 
-## 🚀 Installation ULTRA-RAPIDE (1 commande)
+## 🚀 Installation
 
 ### ⚠️ Prérequis
 - **Node.js 20.19+** ou **22.12+** (requis pour Angular)
 - Git installé
 
-### 🎯 Setup automatique complet
+### 🎯 Setup manuel complet
 ```bash
 git clone https://github.com/alexandre-nestoridis-vinci/projet-web3.git
 cd projet-web3
 
-# Windows
-.\setup.bat
+# Dans un terminal powershell :
+npm install -g firebase-tools
+npm install -g @angular/cli
 
-# Linux/Mac  
-chmod +x setup.sh && ./setup.sh
+firebase login
 
-# Alternative Node.js (multi-plateforme)
-npm run setup
+cd backend
+firebase use news-app-api-vinci
+
+cd frontend
+npm install
+cd ../backend/functions
+npm install
+npm run build
 ```
 
 ### 🔥 Démarrage développement
 ```bash
-# Tout en 1 (Frontend + Backend)
-npm run dev
-
-# Ou séparément:
+# Séparément:
 npm run dev:frontend  # Angular sur :4200
 npm run dev:backend   # Firebase sur :5001
 ```
